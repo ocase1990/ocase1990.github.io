@@ -1,14 +1,15 @@
 import { COLS, ROWS, newGame, turnOf, canPlay, play, replay } from './connect4-rules.js';
-import { connect, newCode, isCode } from './connect4-net.js';
+import { connect, newCode, isCode } from './net.js';
+import { t, onLanguage } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
-const COLORS = ['Red', 'Yellow'];
+const COLORS = ['red', 'yellow'];
 
 let mode = 'menu'; // menu, invited, local, host or guest
 let me = null; // 0 or 1 online, null otherwise
 let link = null; // network link when online
 let online = false; // is the other player connected right now?
-let notice = ''; // overrides the usual status line
+let notice = ''; // text key that overrides the usual status line
 let round = 0;
 let score = [0, 0];
 let ready = [false, false]; // who has asked for another round
@@ -44,7 +45,9 @@ function drawBoard() {
     const open = mode !== 'menu' && mode !== 'invited' && myTurn() && canPlay(game, col);
     button.setAttribute('aria-disabled', String(!open));
     button.setAttribute('aria-label',
-      `Column ${col + 1}, ${stack.length ? `from the bottom: ${stack.map((p) => COLORS[p]).join(', ')}` : 'empty'}`);
+      stack.length
+        ? t('c4.column', { n: col + 1, discs: stack.map((p) => t(COLORS[p])).join(', ') })
+        : t('c4.columnEmpty', { n: col + 1 }));
     cells.forEach((cell, row) => {
       const player = stack[row];
       cell.classList.toggle('next', row === stack.length);
@@ -66,22 +69,22 @@ function drawBoard() {
 }
 
 function statusText() {
-  if (notice) return notice;
-  if (mode === 'menu') return 'Pick how you want to play.';
-  if (mode === 'invited') return 'A friend invited you to a game.';
-  if (game.winner === 'draw') return again('The board is full. It\'s a draw.');
+  if (notice) return t(notice);
+  if (mode === 'menu') return t('c4.pick');
+  if (mode === 'invited') return t('c4.invited');
+  if (game.winner === 'draw') return again(t('c4.draw'));
   if (game.winner !== null) {
-    if (mode === 'local') return `${COLORS[game.winner]} wins!`;
-    return again(game.winner === me ? 'You win!' : 'Your friend wins this one.');
+    if (mode === 'local') return t('c4.wins', { color: t(COLORS[game.winner]) });
+    return again(t(game.winner === me ? 'c4.youWin' : 'c4.friendWins'));
   }
-  if (mode === 'local') return `${COLORS[turnOf(game)]}'s turn.`;
-  return myTurn() ? `Your turn. You're ${COLORS[me].toLowerCase()}.` : 'Your friend\'s turn.';
+  if (mode === 'local') return t('c4.turn', { color: t(COLORS[turnOf(game)]) });
+  return t(myTurn() ? `c4.yourTurn.${COLORS[me]}` : 'c4.friendTurn');
 }
 
 function again(text) {
   if (mode === 'local') return text;
-  if (ready[me]) return `${text} Waiting for your friend to play again.`;
-  if (ready[1 - me]) return `${text} Your friend wants to play again.`;
+  if (ready[me]) return `${text} ${t('c4.waitAgain')}`;
+  if (ready[1 - me]) return `${text} ${t('c4.wantsAgain')}`;
   return text;
 }
 
@@ -95,7 +98,7 @@ function draw() {
   $('again').hidden = game.winner === null || !(mode === 'local' || (online && !ready[me]));
   $('score').hidden = !playing || !started;
   [0, 1].forEach((p) => {
-    $(`name${p}`).textContent = me === null ? COLORS[p] : `${COLORS[p]} (${p === me ? 'you' : 'friend'})`;
+    $(`name${p}`).textContent = me === null ? t(COLORS[p]) : `${t(COLORS[p])} (${t(p === me ? 'you' : 'friend')})`;
     $(`score${p}`).textContent = score[p];
   });
   const text = statusText();
@@ -150,17 +153,17 @@ function goOnline(role, code) {
   const host = role === 'host';
   begin(role, host ? 0 : 1);
   $('link').value = '';
-  notice = host ? 'Making your invite link…' : 'Connecting to your friend…';
+  notice = host ? 'net.making' : 'net.connecting';
   draw();
 
-  link = connect({ code, host }, {
+  link = connect({ game: 'connect4', code, host }, {
     ready() {
       if (!host) return;
       const url = new URL(location.pathname, location.origin);
       url.searchParams.set('game', code);
       url.hash = 'play';
       $('link').value = url.href;
-      if (!online) notice = game.moves.length || round ? notice : 'Send the link to your friend. The game starts when they join.';
+      if (!online) notice = game.moves.length || round ? notice : 'net.send';
       draw();
     },
     open() {
@@ -177,18 +180,18 @@ function goOnline(role, code) {
     lost() {
       online = false;
       notice = host
-        ? 'Your friend disconnected. They can rejoin with the same link.'
-        : 'Lost the connection. Trying to rejoin…';
+        ? 'net.dropped'
+        : 'net.lost';
       draw();
     },
     absent() {
-      notice = 'Your friend\'s page isn\'t open right now. Still trying…';
+      notice = 'net.absent';
       draw();
     },
-    left: () => backToMenu('Your friend left the game.'),
-    full: () => backToMenu('That game already has two players. You can start your own.'),
+    left: () => backToMenu('net.left'),
+    full: () => backToMenu('net.full'),
     problem() {
-      notice = 'Can\'t reach the game service. Check your connection, or play on this screen.';
+      notice = 'net.problem';
       draw();
     },
   });
@@ -215,10 +218,10 @@ function receive(data) {
   }
 }
 
-function backToMenu(text) {
+function backToMenu(key) {
   forgetInvite();
   begin('menu');
-  notice = text;
+  notice = key;
   draw();
 }
 
@@ -242,12 +245,12 @@ $('link').addEventListener('focus', (event) => event.target.select());
 $('copy').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText($('link').value);
-    $('copy').textContent = 'Copied';
-    setTimeout(() => { $('copy').textContent = 'Copy link'; }, 2000);
+    $('copy').textContent = t('copied');
+    setTimeout(() => { $('copy').textContent = t('copy'); }, 2000);
   } catch {
     $('link').focus(); // selects it, ready to copy by hand
   }
 });
 
 if (isCode(inviteCode)) mode = 'invited';
-draw();
+onLanguage(draw);
