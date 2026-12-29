@@ -1,0 +1,88 @@
+:root {
+  --ground: #eaf0f7;
+  --ink: #14203a;
+  --blue: #1f4fc4;
+  --night: #111c36;
+  --red: #f2553d;
+  --yellow: #ffc93c;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 Ubuntu, system-ui, sans-serif;
+}
+h1, h2, p { margin: 0; }
+h1, h2 { font-weight: 700; letter-spacing: -.025em; line-height: 1.05; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.wrap { width: min(70rem, 100%); margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+.btn {
+  display: inline-block; min-height: 3rem; padding: .7rem 1.25rem;
+  border: 2px solid currentColor; border-radius: .5rem;
+  background: transparent; color: var(--ink);
+  font: 500 1rem/1.3 Ubuntu, system-ui, sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.btn:hover { background: rgb(31 79 196 / .1); }
+.btn-main { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn-main:hover { background: #183f9f; border-color: #183f9f; }
+
+.hero { padding-block: clamp(5rem, 16vh, 10rem); }
+.hero h1, .hero p { font-size: clamp(2.6rem, 7.2vw, 5.5rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
+.hero p { color: var(--blue); }
+
+.play { background: var(--night); color: #fff; padding-block: clamp(3.5rem, 8vw, 6rem); }
+.play-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.play :focus-visible { outline-color: #fff; }
+.play-side > p { margin-top: 1rem; max-width: 32em; color: #c6d1e6; }
+.play .btn { color: #fff; }
+.play .btn:hover { background: rgb(255 255 255 / .12); }
+.play .btn-main { background: var(--yellow); border-color: var(--yellow); color: var(--night); }
+.play .btn-main:hover { background: #ffd970; border-color: #ffd970; }
+.panel { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.invite { margin-top: 1.5rem; }
+.invite label { font-weight: 500; }
+.invite p { margin-top: .5rem; color: #c6d1e6; }
+.invite-row { display: flex; gap: .5rem; margin-top: .4rem; }
+.invite input { flex: 1; min-width: 0; padding: .7rem .9rem; border: 2px solid #6f80a5; border-radius: .5rem; background: transparent; color: #fff; font: 400 1rem Ubuntu, system-ui, sans-serif; }
+.play-side .status { min-height: 3.2em; margin-top: 1.5rem; font-size: 1.25rem; font-weight: 500; line-height: 1.4; color: #fff; }
+.score { display: grid; gap: .5rem; max-width: 18rem; margin: 1rem 0 0; }
+.score div { display: flex; justify-content: space-between; }
+.score dt { display: flex; align-items: center; gap: .6rem; }
+.score dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.play-side .fine { margin-top: 1.5rem; font-size: .9rem; color: #a9b7d2; }
+
+.board { display: grid; grid-template-columns: repeat(7, 1fr); width: 100%; max-width: 36rem; justify-self: end; padding: 2%; border-radius: 1.1rem; background: var(--blue); }
+.col { position: relative; display: block; min-width: 0; margin: 0; padding: 0; border: 0; overflow: hidden; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.col[aria-disabled="true"] { cursor: default; }
+.col:focus-visible { outline-offset: -3px; }
+.cell { position: relative; display: block; aspect-ratio: 1; background: #0c1530; }
+/* The board face sits over the discs, so they fall behind it. */
+.cell::after { content: ""; position: absolute; inset: -1px; z-index: 2; background: radial-gradient(circle closest-side, transparent 80%, var(--blue) 82%); }
+.col:not([aria-disabled="true"]):is(:hover, :focus-visible) .next { background: #46578a; }
+.disc, .chip { display: block; border-radius: 50%; }
+.disc { position: absolute; inset: 7%; z-index: 1; }
+.chip { width: 1.4rem; height: 1.4rem; }
+/* Red has a ring and yellow a dot, so colour is not the only cue. */
+[data-p="0"] { background: radial-gradient(circle closest-side, var(--red) 52%, #b93320 54% 64%, var(--red) 66%); }
+[data-p="1"] { background: radial-gradient(circle closest-side, #b27a00 24%, var(--yellow) 27%); }
+.disc.win { box-shadow: inset 0 0 0 clamp(2px, .5vw, 5px) #fff; }
+.disc.drop { animation: drop calc(.16s + var(--fall) * .055s) cubic-bezier(.5, 0, .9, .7); }
+@keyframes drop { from { transform: translateY(calc(var(--fall) * -117%)); } }
+
+@media (max-width: 52rem) {
+  /* Keep the turn message next to the board; fine print goes last. */
+  .play-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .play-side { display: contents; }
+  .play-side .status { min-height: 0; }
+  .board { order: 1; align-self: center; margin-top: 1.5rem; }
+  .play-side .fine { order: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .disc.drop { animation: none; }
+}

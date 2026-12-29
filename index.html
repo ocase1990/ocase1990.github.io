@@ -1,229 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="">
-
-    <title>Casey O'Keefe - Professional Portfolio</title>
-
-    <!-- Bootstrap Core CSS -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Font -->
-    <link href="https://fonts.googleapis.com/css?family=Ubuntu" rel="stylesheet">
-
-    <!-- Custom CSS -->
-    <link href="css/style.css" rel="stylesheet">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casey Giordano</title>
+  <meta name="description" content="Hello. I'm Casey Giordano. I build things.">
+  <meta name="theme-color" content="#eaf0f7">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Casey Giordano">
+  <meta property="og:description" content="I build things.">
+  <meta property="og:url" content="https://ocase1990.github.io/">
+  <link rel="canonical" href="https://ocase1990.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50 2 93 26 93 74 50 98 7 74 7 26' fill='%231f4fc4'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%23ffc93c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/home.css">
 </head>
-
 <body>
+  <main>
+    <section class="hero wrap">
+      <h1>Hello. I'm Casey Giordano.</h1>
+      <p>I build things.</p>
+    </section>
 
-    <!-- Navigation -->
-    <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">
-        <div class="container">
-            <!-- Brand and toggle get grouped for better mobile display -->
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="index.html">Casey O'Keefe</a>
-            </div>
-            <!-- Collect the nav links, forms, and other content for toggling -->
-            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-                <ul class="nav navbar-nav">
-                  <li><a href="https://github.com/ocase1990" target="_blank">Github</a></li>
-                  <li><a href="https://www.linkedin.com/in/caseyokeefe512/" target="_blank">Linkedin</a></li>
-                  <li><a href="CaseyOResume2021.2.pdf" target="_blank">Resume</a></li>
+    <section class="play" id="play">
+      <div class="wrap play-grid">
+        <div class="play-side">
+          <h2>Play Connect Four</h2>
+          <p>Send a friend a link and play them live, or share one screen. First to line up four wins.</p>
 
-                </ul>
+          <div id="menu" class="panel">
+            <button class="btn btn-main" id="host" type="button">Invite a friend</button>
+            <button class="btn" id="local" type="button">Play on this screen</button>
+          </div>
+
+          <div id="join-panel" class="panel" hidden>
+            <button class="btn btn-main" id="join" type="button">Join the game</button>
+            <button class="btn" id="decline" type="button">Not now</button>
+          </div>
+
+          <div id="invite" class="invite" hidden>
+            <label for="link">Invite link</label>
+            <div class="invite-row">
+              <input id="link" type="text" readonly>
+              <button class="btn btn-main" id="copy" type="button">Copy link</button>
             </div>
-            <!-- /.navbar-collapse -->
+            <p>Keep this page open while your friend joins.</p>
+          </div>
+
+          <p id="status" class="status" role="status">Pick how you want to play.</p>
+
+          <dl id="score" class="score" hidden>
+            <div><dt><i class="chip" data-p="0"></i><span id="name0">Red</span></dt><dd id="score0">0</dd></div>
+            <div><dt><i class="chip" data-p="1"></i><span id="name1">Yellow</span></dt><dd id="score1">0</dd></div>
+          </dl>
+
+          <div class="panel">
+            <button class="btn btn-main" id="again" type="button" hidden>Play again</button>
+            <button class="btn" id="leave" type="button" hidden>Leave game</button>
+          </div>
+
+          <p class="fine">Online games connect your two browsers directly, so your friend's browser can see your IP address. Nothing is saved.</p>
+          <noscript><p>The game needs JavaScript turned on.</p></noscript>
         </div>
-        <!-- /.container -->
-    </nav>
-
-    <!-- Page Content -->
-    <div class="container">
-
-      <!-- Bio row -->
-      <div class="row">
-        <div class="col-md-8">
-          <h2>
-            Hello. I am Casey O'Keefe. <br />
-          </h2>
-          <h3>
-            <p>
-              <strong>Full Stack Web Developer</strong> and Coding Instructor in Austin, TX.
-          </h3>
-          <strong>HTML</strong>, <strong>CSS</strong>, <strong>JavaScript</strong>, and <strong>React.js</strong>.
-
-            </p>
-            <p>
-            I write code and develop Websites/WebApps!
-          </p>
-            You can contact me at <a href="mailto:ocase1990@gmail.com">ocase1990@gmail.com</a>.
-
+        <div id="board" class="board" role="group" aria-label="Connect Four board"></div>
       </div>
-      <div class="col-md-2">
-        <svg viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="img" patternUnits="userSpaceOnUse" width="100" height="100">
-              <image xlink:href="./images/casey111.png" x="-25" width="150" height="100" />
-            </pattern>
-          </defs>
-          <polygon points="50 1 95 25 95 75 50 99 5 75 5 25" fill="url(#img)"/>
-        </svg>
-      </div>
-    </div>
+    </section>
+  </main>
 
-      <!-- /.row -->
-
-        <!-- Section Heading -->
-        <div class="row">
-            <div class="col-lg-12">
-                <h1 class="page-header">Work
-                </h1>
-            </div>
-        </div>
-        <!-- /.row -->
-
-
-<!-- Project template
-<div class="row">
-    <div class="col-md-7">
-        <a href="#">
-            <img class="img-responsive" src="http://placehold.it/700x300" alt="">
-        </a>
-    </div>
-    <div class="col-md-5">
-        <h3>Project Template</h3>
-        <h4>Subheading</h4>
-        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Omnis, temporibus, dolores, at, praesentium ut unde repudiandae voluptatum sit ab debitis suscipit fugiat natus velit excepturi amet commodi deleniti alias possimus!</p>
-        <a class="btn btn-primary" href="#">View Project <span class="glyphicon glyphicon-chevron-right"></span></a>
-    </div>
-</div>
--->
-
-
-<!-- Drizzdub project -->
-        <div class="row">
-            <div class="col-md-7">
-                <a href="http://craiginst.com" target="_blank">
-                    <img class="img-responsive" src="images/CraigWeb.jpg" alt="">
-                </a>
-            </div>
-            <div class="col-md-5">
-                <h3>Craig Instruments</h3>
-                <h4>Website</h4>
-                <p>Wordpress platform. Redesigned.</p>
-                <a class="btn btn-primary" href="http://craiginst.com" target="_blank">View Project <span class="glyphicon glyphicon-chevron-right"></span></a>
-            </div>
-        </div>
-    <!-- /.row -->
-
-      <hr>
-
-        <!-- Drizzdub project -->
-        <div class="row">
-            <div class="col-md-7">
-                <a href="http://drizzdub.com" target="_blank">
-                    <img class="img-responsive" src="images/DrizzWeb.jpg" alt="">
-                </a>
-            </div>
-            <div class="col-md-5">
-                <h3>drizzdub.com</h3>
-                <h4>Website</h4>
-                <p>This website I created for a professional musician in Austin, TX. It utlizes a parallax design and soundcloud embed integration.</p>
-                <a class="btn btn-primary" href="http://drizzdub.com" target="_blank">View Project <span class="glyphicon glyphicon-chevron-right"></span></a>
-            </div>
-        </div>
-        <!-- /.row -->
-
-        <hr>
-
-        <!-- Coffee/Theatre project -->
-        <div class="row">
-            <div class="col-md-7">
-                <a href="theatre.html"  target="_blank">
-                    <img class="img-responsive" src="images/theHideoutCoffeeHouse.jpg" alt="">
-                </a>
-            </div>
-            <div class="col-md-5">
-                <h3>Hideout Theatre Website</h3>
-                <h4>Custom Design for Hideout Theatre website </h4>
-                <p>Redesgined with HTML, CSS, and Javscript. Website for the Hideout Theatre in Austin, TX.</p>
-                <a class="btn btn-primary" href="theatre.html" target="_blank">View Project <span class="glyphicon glyphicon-chevron-right"></span></a>
-            </div>
-        </div>
-        <!-- /.row -->
-
-
-
-
-        <!-- Pagination
-        <div class="row text-center">
-            <div class="col-lg-12">
-                <ul class="pagination">
-                    <li>
-                        <a href="#">&laquo;</a>
-                    </li>
-                    <li class="active">
-                        <a href="#">1</a>
-                    </li>
-                    <li>
-                        <a href="#">2</a>
-                    </li>
-                    <li>
-                        <a href="#">3</a>
-                    </li>
-                    <li>
-                        <a href="#">4</a>
-                    </li>
-                    <li>
-                        <a href="#">5</a>
-                    </li>
-                    <li>
-                        <a href="#">&raquo;</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-      -->
-        <!-- /.row -->
-
-        <hr>
-
-        <!-- Footer -->
-        <footer>
-            <div class="row">
-                <div class="col-lg-12">
-                    <p>Copyright &copy; Casey O'Keefe 2018</p>
-                </div>
-            </div>
-            <!-- /.row -->
-        </footer>
-
-    </div>
-    <!-- /.container -->
-
-    <!-- jQuery -->
-    <script src="js/jquery.js"></script>
-
-    <!-- Bootstrap Core JavaScript -->
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.0.0-alpha1/jquery.min.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-
+  <script type="module" src="js/connect4.js"></script>
 </body>
-
 </html>
