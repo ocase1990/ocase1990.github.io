@@ -1,8 +1,7 @@
 // Links two browsers over WebRTC. PeerJS's free public server only introduces
-// them; moves then travel between the browsers. No account or backend needed.
+// them; game messages then travel between the browsers. No account or backend needed.
 const LIB = 'https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js';
 const LIB_HASH = 'sha512-XEKeWX+mI3Ov+tg2evDlVQFzVOIp4T8J3cNcCEPaEUGpxJV3eZaN8rHuvnFPvQpGJBHPmrozJDMpm2xcDvtmyQ==';
-const PREFIX = 'caseyog-connect4-';
 const ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
 const PING_MS = 3000;
 const SILENT_MS = 12000;
@@ -32,16 +31,19 @@ function loadLibrary() {
 
 // Survives a reload, so the same friend can get their seat back.
 function guestId() {
-  let id = sessionStorage.getItem('connect4-guest');
-  if (!id) sessionStorage.setItem('connect4-guest', (id = randomId(16)));
+  let id = sessionStorage.getItem('guest');
+  if (!id) sessionStorage.setItem('guest', (id = randomId(16)));
   return id;
 }
 
 /**
+ * game: keeps different games' invite codes apart.
+ * ordered: false lets fast games skip waiting for a late message.
  * handlers: ready(), open(), message(data), lost(), absent(), left(), full(), problem()
  * Returns { send(data), close() }.
  */
-export function connect({ code, host }, handlers) {
+export function connect({ game, code, host, ordered = true }, handlers) {
+  const address = `caseyog-${game}-${code}`;
   let peer;
   let active = null; // the connection currently in use
   let seat = null; // host only: which guest is playing
@@ -93,7 +95,7 @@ export function connect({ code, host }, handlers) {
     // One attempt at a time, or two links could race each other.
     pending?.close();
     attemptedAt = Date.now();
-    const conn = peer.connect(PREFIX + code, { reliable: true, metadata: { guest: guestId() } });
+    const conn = peer.connect(address, { reliable: ordered, metadata: { guest: guestId() } });
     pending = conn ?? null;
     if (!conn) return;
     listen(conn);
@@ -120,7 +122,7 @@ export function connect({ code, host }, handlers) {
   }
 
   function start() {
-    peer = host ? new window.Peer(PREFIX + code) : new window.Peer();
+    peer = host ? new window.Peer(address) : new window.Peer();
     peer.on('open', () => {
       failed = false;
       emit('ready');

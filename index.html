@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Casey Giordano</title>
-  <meta name="description" content="Hello. I'm Casey Giordano. I build things.">
+  <meta name="description" data-t-content="page.description" content="Hello. I'm Casey Giordano. I build things.">
   <meta name="theme-color" content="#eaf0f7">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Casey Giordano">
@@ -20,33 +20,53 @@
 <body>
   <main>
     <section class="hero wrap">
-      <h1>Hello. I'm Casey Giordano.</h1>
-      <p>I build things.</p>
+      <button class="btn language" id="language" type="button" lang="pt-BR">Português</button>
+      <h1 data-t="home.hello">Hello. I'm Casey Giordano.</h1>
+      <p data-t="home.build">I build things.</p>
+    </section>
+
+    <section class="tether" id="tethered">
+      <div class="wrap tether-grid">
+        <div>
+          <h2 data-t="te.name">Tethered</h2>
+          <p data-t="te.pitch">Two climbers, one rope, and a rising tide. Climb together or go down together.</p>
+          <a class="btn btn-main" href="tethered.html" data-t="te.play">Play Tethered</a>
+        </div>
+        <svg viewBox="0 0 480 300" role="img" aria-label="A yellow climber holding on to a ledge while a red climber swings below on the rope." data-t-label="te.scene">
+          <rect width="480" height="300" rx="18" fill="#0c1530"/>
+          <g fill="#93a7d8"><rect x="60" y="40" width="3" height="3"/><rect x="150" y="90" width="2" height="2"/><rect x="236" y="30" width="2" height="2"/><rect x="428" y="58" width="3" height="3"/><rect x="396" y="150" width="2" height="2"/><rect x="40" y="170" width="2" height="2"/></g>
+          <g fill="#3a62c9"><rect x="250" y="92" width="150" height="14" rx="5"/><rect x="30" y="214" width="120" height="14" rx="5"/></g>
+          <path d="M268 80Q232 112 186 172" fill="none" stroke="#d9c7a3" stroke-width="4" stroke-linecap="round"/>
+          <g transform="translate(274 92)"><path d="M-9-15-20-2M9-15 20-2" stroke="#ffc93c" stroke-width="6" stroke-linecap="round"/><rect x="-14" y="-32" width="28" height="32" rx="10" fill="#ffc93c"/><circle cx="-7" cy="-20" r="5" fill="#fff"/><circle cx="4" cy="-20" r="5" fill="#fff"/><circle cx="-8.5" cy="-18.5" r="2.4" fill="#111c36"/><circle cx="2.5" cy="-18.5" r="2.4" fill="#111c36"/><path d="M-5-10h6" stroke="#111c36" stroke-width="2" stroke-linecap="round"/></g>
+          <g transform="translate(180 194) rotate(24)"><rect x="-14" y="-32" width="28" height="32" rx="10" fill="#f2553d"/><circle cx="-4" cy="-21" r="6" fill="#fff"/><circle cx="7" cy="-21" r="6" fill="#fff"/><circle cx="-2.5" cy="-23" r="2.4" fill="#111c36"/><circle cx="8.5" cy="-23" r="2.4" fill="#111c36"/><circle cx="2" cy="-9" r="3.6" fill="#111c36"/></g>
+          <path d="M0 262q30-14 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0v20q0 18-18 18H18Q0 300 0 282Z" fill="#1f4fc4"/>
+        </svg>
+      </div>
     </section>
 
     <section class="play" id="play">
       <div class="wrap play-grid">
         <div class="play-side">
-          <h2>Play Connect Four</h2>
-          <p>Send a friend a link and play them live, or share one screen. First to line up four wins.</p>
+          <h2 data-t="c4.title">Play Connect Four</h2>
+          <p data-t="c4.intro">Send a friend a link and play them live, or share one screen. First to line up four wins.</p>
 
           <div id="menu" class="panel">
-            <button class="btn btn-main" id="host" type="button">Invite a friend</button>
-            <button class="btn" id="local" type="button">Play on this screen</button>
+            <button class="btn btn-main" id="host" type="button" data-t="invite">Invite a friend</button>
+            <button class="btn" id="local" type="button" data-t="c4.local">Play on this screen</button>
           </div>
 
           <div id="join-panel" class="panel" hidden>
-            <button class="btn btn-main" id="join" type="button">Join the game</button>
-            <button class="btn" id="decline" type="button">Not now</button>
+            <button class="btn btn-main" id="join" type="button" data-t="join">Join the game</button>
+            <button class="btn" id="decline" type="button" data-t="decline">Not now</button>
           </div>
 
           <div id="invite" class="invite" hidden>
-            <label for="link">Invite link</label>
+            <label for="link" data-t="link">Invite link</label>
             <div class="invite-row">
               <input id="link" type="text" readonly>
-              <button class="btn btn-main" id="copy" type="button">Copy link</button>
+              <button class="btn btn-main" id="copy" type="button" data-t="copy">Copy link</button>
             </div>
-            <p>Keep this page open while your friend joins.</p>
+            <p data-t="keepOpen">Keep this page open while your friend joins.</p>
           </div>
 
           <p id="status" class="status" role="status">Pick how you want to play.</p>
@@ -57,14 +77,14 @@
           </dl>
 
           <div class="panel">
-            <button class="btn btn-main" id="again" type="button" hidden>Play again</button>
-            <button class="btn" id="leave" type="button" hidden>Leave game</button>
+            <button class="btn btn-main" id="again" type="button" data-t="c4.again" hidden>Play again</button>
+            <button class="btn" id="leave" type="button" data-t="leave" hidden>Leave game</button>
           </div>
 
-          <p class="fine">Online games connect your two browsers directly, so your friend's browser can see your IP address. Nothing is saved.</p>
+          <p class="fine" data-t="privacy">Online games connect your two browsers directly, so your friend's browser can see your IP address.</p>
           <noscript><p>The game needs JavaScript turned on.</p></noscript>
         </div>
-        <div id="board" class="board" role="group" aria-label="Connect Four board"></div>
+        <div id="board" class="board" role="group" aria-label="Connect Four board" data-t-label="c4.board"></div>
       </div>
     </section>
   </main>
